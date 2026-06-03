@@ -1,0 +1,88 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  --primary: #FF5A1F;
+  --primary-dark: #cc4819;
+  --secondary: #1A1A1A;
+  --accent-pink: #FF3BB3;
+  --bg-gradient: linear-gradient(135deg, #FFF5F1 0%, #FFFFFF 100%);
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.4);
+}
+
+@layer base {
+  body {
+    @apply font-sans text-secondary antialiased;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+  }
+}
+
+/* Premium Glassmorphism */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+
+.glass-dark {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Aurora background for hero */
+.aurora-bg {
+  position: relative;
+  overflow: hidden;
+  background: #1A1A1A;
+}
+
+.aurora-bg::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 90, 31, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 70% 70%, rgba(255, 59, 179, 0.1) 0%, transparent 50%);
+  animation: aurora 20s linear infinite;
+  z-index: 0;
+}
+
+@keyframes aurora {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Interactive Components */
+.btn-primary {
+  @apply relative overflow-hidden bg-primary text-white px-8 py-3 rounded-full font-bold transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/30 hover:-translate-y-1 active:scale-95;
+}
+
+.btn-secondary {
+  @apply glass text-secondary px-8 py-3 rounded-full font-bold transition-all duration-300 hover:bg-secondary hover:text-white active:scale-95;
+}
+
+.card-premium {
+  @apply bg-white rounded-2xl border border-gray-100 shadow-sm transition-all duration-500 hover:shadow-xl hover:shadow-gray-200/50 hover:-translate-y-2;
+}
+
+.nav-link {
+  @apply relative text-gray-600 font-medium transition-colors hover:text-primary after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all hover:after:w-full;
+}
+
+/* Smooth Category Pills */
+.category-pill {
+  @apply glass px-5 py-2 rounded-full text-sm font-semibold cursor-pointer transition-all duration-300 hover:bg-primary hover:text-white whitespace-nowrap;
+}
+
+.category-pill.active {
+  @apply bg-primary text-white border-transparent;
+}
